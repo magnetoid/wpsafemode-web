@@ -23,7 +23,7 @@ const editorial = (slug:'pages'|'posts'): CollectionConfig => ({
 })
 export default buildConfig({
   secret, admin:{user:'users',importMap:{baseDir:path.resolve('src')}},
-  db:postgresAdapter({pool:{host:state,port:55437,database,user:process.env.USER},push:process.env.NODE_ENV!=='production'}),
+  db:postgresAdapter({pool:process.env.NODE_ENV==='production' ? {host:'db',database,user:'wpsafe',password:process.env.PGPASSWORD} : {host:state,port:55437,database,user:process.env.USER},push:process.env.NODE_ENV!=='production'}),
   collections:[
     {slug:'users',auth:true,access:{read:editor,create:editor,update:editor,delete:editor},fields:[]},
     {slug:'media',upload:{staticDir:path.join(state,database!,'media'),mimeTypes:['image/jpeg','image/png','image/webp','image/gif']},
